@@ -20,6 +20,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+        	'Robot_movement = My_work.Robot_move:main' 
         ],
     },
 )
