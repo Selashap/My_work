@@ -11,9 +11,9 @@ class robot_movement(Node):
 	
 	def Lidar_callback(self, msg):
 		self.cmd_msg = Twist()
-		rob_front_view =  msg.ranges[int(len(msg.ranges)/4)]
-		rob_Left_view =  msg.ranges[int(len(msg.ranges))]
-		rob_right_view =  msg.ranges[int(len(msg.ranges)/2)]
+		rob_front_view =  msg.ranges[int(len(msg.ranges)//4)]
+		rob_Left_view =  msg.ranges[int(len(msg.ranges))//8]
+		rob_right_view =  msg.ranges[int(len(msg.ranges)//2)]
 # the front view of the robot is in the first quarter of the lidar range, therefore I devide the value by 4. and it relates to all sides (left, right)
 		
 		if rob_front_view > 1.0:
