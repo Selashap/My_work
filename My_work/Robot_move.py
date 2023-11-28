@@ -16,17 +16,17 @@ class robot_movement(Node):
 		rob_right_view =  msg.ranges[int(len(msg.ranges)//2)]
 # the front view of the robot is in the first quarter of the lidar range, therefore I devide the value by 4. and it relates to all sides (left, right)
 		
-		if rob_front_view > 1.0:
-			self.cmd_msg.linear.x = 0.5
-			self.cmd_msg.angular.z = 0.0
+		if rob_front_view > 0.5:
+			self.cmd_msg.linear.x = 0.4
+			self.cmd_msg.angular.z = 0.2
 			self.cmd_pub.publish(self.cmd_msg)
 		
-		elif rob_right_view > 1.0:
+		elif rob_right_view > 0.5:
 			self.cmd_msg.linear.x = 0.2
 			self.cmd_msg.angular.z = 0.5
 			self.cmd_pub.publish(self.cmd_msg)
 
-		elif rob_Left_view > 1.0:
+		elif rob_Left_view > 0.5:
 			self.cmd_msg.linear.x = 0.2
 			self.cmd_msg.angular.z = 0.5
 			self.cmd_pub.publish(self.cmd_msg)
