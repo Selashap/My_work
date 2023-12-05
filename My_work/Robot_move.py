@@ -13,9 +13,7 @@ class robot_movement(Node):
 	
 	def Lidar_callback(self, msg):
 		self.cmd_msg = Twist()
-		
-# the front view of the robot is in the first quarter of the lidar range, therefore I devide the value by 4. and it relates to all sides (left, right)
-		
+				
 		remaining_time = time.time() - self.start_time
 		
 		if remaining_time >= 60.0:
@@ -31,35 +29,43 @@ class robot_movement(Node):
 		
 	def robot_move(self,msg):
 		rob_front_view =  msg.ranges[int(len(msg.ranges)//4)]
-		rob_Left_view =  msg.ranges[int(len(msg.ranges))//8] #msg.ranges[0]
-		rob_mid_Left_view =  msg.ranges[int(3*len(msg.ranges))//8]
+		rob_Left_view =  msg.ranges[0] 
+		#rob_mid_Left_view =  msg.ranges[int(3*len(msg.ranges))//8]
 		rob_right_view =  msg.ranges[int(len(msg.ranges)//2)]
+		
+# the front view of the robot is in the first quarter of the lidar range, therefore I devide the value by 4. and it relates to all sides (left, right)
+	
+		if rob_front_view < 0.5:
+			print('front obstacle')
+			self.turn_right()
 			
-		if rob_front_view > 1.0:
-			print('here')
-			self.cmd_msg.linear.x = 0.8
-			self.cmd_msg.angular.z = 0.0
-			self.cmd_pub.publish(self.cmd_msg)
-		
-	#	if rob_right_view > 0.5 and rob_front_view > 1.0:
-	#		self.cmd_msg.linear.x = 0.0
-	#		self.cmd_msg.angular.z = 0.5
-	#		self.cmd_pub.publish(self.cmd_msg)
-		
-	#	if rob_mid_Left_view < 0.5:
-	#		self.cmd_msg.linear.x = 0.0
-	#		self.cmd_msg.angular.z = -0.5
-	#		self.cmd_pub.publish(self.cmd_msg)
-
-	#	if rob_Left_view < 0.5:
-	#		self.cmd_msg.linear.x = 0.0
-	#		self.cmd_msg.angular.z = -0.5
-	#		self.cmd_pub.publish(self.cmd_msg)
+		elif rob_right_view < 0.5:
+			print('right obstacle')
+			self.turn_left()
+						
+		elif rob_Left_view < 0.5:
+			print('left obstacle')
+			self.turn_right()
+				
 		else:
-			self.cmd_msg.linear.x = 0.0
-			self.cmd_msg.angular.z = 0.8
-			self.cmd_pub.publish(self.cmd_msg)
-
+			print('no obstacle')
+			self.drive_forward()
+			
+	def turn_left(self):
+		self.cmd_msg.linear.x = 0.0
+		self.cmd_msg.angular.z = -1.0
+		self.cmd_pub.publish(self.cmd_msg)
+	
+	def turn_right(self):
+		self.cmd_msg.linear.x = 0.0
+		self.cmd_msg.angular.z = 1.0
+		self.cmd_pub.publish(self.cmd_msg)
+		
+	def drive_forward(self):
+		self.cmd_msg.linear.x = 1.0
+		self.cmd_msg.angular.z = 0.0
+		self.cmd_pub.publish(self.cmd_msg)
+		
 def main(args=None):
 	rclpy.init(args=args)
 	robot_movement_Node = robot_movement()
