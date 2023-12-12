@@ -30,7 +30,7 @@ class robot_movement(Node):
 	def robot_move(self,msg):
 		rob_front_view =  msg.ranges[int(len(msg.ranges)//4)]
 		rob_Left_view =  msg.ranges[0] 
-		#rob_mid_Left_view =  msg.ranges[int(3*len(msg.ranges))//8]
+		rob_mid_Left_view =  msg.ranges[int(3*len(msg.ranges))//8]
 		rob_right_view =  msg.ranges[int(len(msg.ranges)//2)]
 		
 # the front view of the robot is in the first quarter of the lidar range, therefore I devide the value by 4. and it relates to all sides (left, right)
@@ -42,6 +42,10 @@ class robot_movement(Node):
 		elif rob_right_view < 0.5:
 			print('right obstacle')
 			self.turn_left()
+		
+		elif rob_mid_Left_view < 0.5:
+			print('mid left obstacle')
+			self.turn_right()
 						
 		elif rob_Left_view < 0.5:
 			print('left obstacle')
